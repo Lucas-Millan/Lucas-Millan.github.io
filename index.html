@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Millan, inteligencia artificial aplicada</title>
+<meta name="description" content="Portfolio de Lucas Millan: aprendizaje automático, visión por computadora, modelos de lenguaje y automatización con Python.">
+<style>
+@font-face{font-family:Familjen;src:url(fuentes/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--tinta:#17233b;--suave:#4d5a70;--papel:#fff;--cielo:#e6eef3;--linea:#c3d0da;--pasto:#2a6a3c;--caminata:#b8431c;--pastoreo:#2a6a3c;--parada:#1f5fa8;--echada:#7a4596}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:1.0625rem/1.55 Atkinson,system-ui,sans-serif}
+.ancho{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:Familjen,system-ui,sans-serif;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700}
+h3{font-size:1.4rem;font-weight:650}
+p{margin:0;max-width:62ch}
+a{color:var(--parada);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--parada);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding:1.4rem 0}
+nav a{color:var(--tinta)}
+.intro{padding:2.6rem 0 2.8rem;display:grid;gap:1.1rem}
+.intro p{font-size:1.25rem;line-height:1.45;max-width:46ch}
+.collar{background:var(--cielo);padding:2.8rem 0 3rem}
+.collar .ancho{display:grid;gap:1.3rem}
+.traza{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--linea)}
+.eje{font-size:.95rem;color:var(--suave)}
+.opciones{display:flex;flex-wrap:wrap;gap:.6rem}
+button{font:700 1.05rem/1 Atkinson,system-ui,sans-serif;padding:.85rem 1.2rem;min-height:2.9rem;border:2px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer;border-radius:3px}
+button:hover:not(:disabled){background:var(--tinta);color:#fff}
+button:disabled{cursor:default;border-color:var(--linea);color:var(--suave)}
+button.bien{color:#fff;border-color:transparent}
+button.mal{text-decoration:line-through}
+#respuesta{min-height:3.2em}
+#otra{background:var(--tinta);color:#fff}
+#otra:hover{background:#2c3d60}
+[hidden]{display:none!important}
+section.bloque{padding-top:4rem}
+.proyecto{display:grid;gap:1.4rem 3rem;padding:2.4rem 0;border-top:1px solid var(--linea)}
+.proyecto:first-of-type{margin-top:1.8rem}
+.texto{display:grid;gap:.8rem;align-content:start}
+.meta{color:var(--suave);font-size:.98rem}
+.enlaces{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+figure{margin:0;min-width:0}
+figcaption{font-size:.95rem;color:var(--suave);margin-top:.5rem}
+img{max-width:100%;height:auto;display:block}
+.cuatro{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cuatro img{width:100%}
+table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-weight:700}
+.barra{display:block;height:.7rem;background:var(--parada);min-width:3px}
+.otros{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--linea)}
+.otros li{padding:1.1rem 0;border-bottom:1px solid var(--linea);display:grid;gap:.25rem 3rem}
+.otros strong{font-family:Familjen,system-ui,sans-serif;font-size:1.2rem}
+footer{margin-top:4.5rem;background:var(--tinta);color:#fff;padding:3rem 0}
+footer a{color:#fff}
+footer .ancho{display:grid;gap:1rem}
+footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-serif;overflow-wrap:anywhere}
+@media(min-width:52rem){
+ .proyecto{grid-template-columns:5fr 6fr}
+ .otros li{grid-template-columns:18rem 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.portada{background:#123c4a;color:#fff}
+.portada a{color:#fff}
+.portada .ancho{padding-bottom:3.8rem}
+.presenta{display:grid;gap:2.6rem 4rem;padding-top:2.4rem}
+.quien{display:grid;gap:1.1rem;align-content:start}
+.quien .rol{font:650 clamp(1.3rem,2.6vw,1.7rem)/1.25 Familjen,system-ui,sans-serif;max-width:26ch}
+.quien p{font-size:1.12rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
+.acciones a{font-weight:700;padding:.75rem 1.15rem;border:2px solid #fff;border-radius:3px;text-decoration:none}
+.acciones a:first-child{background:#fff;color:#123c4a}
+.acciones a:hover{background:#d5e6eb;color:#123c4a}
+.muestra video{width:100%;height:auto;display:block;border-radius:3px;background:#0b262f}
+.muestra figcaption{color:#dce9ed}
+.capaz{display:grid;gap:0 3rem;margin:1.6rem 0 0}
+.capaz>div{padding:1.2rem 0;border-top:1px solid var(--linea)}
+.capaz dt{font:650 1.3rem/1.25 Familjen,system-ui,sans-serif}
+.capaz dd{margin:.35rem 0 0;color:var(--suave)}
+.cierre{margin-top:1rem;font-size:1.12rem}
+@media(min-width:44rem){.capaz{grid-template-columns:1fr 1fr}}
+@media(min-width:62rem){.capaz{grid-template-columns:repeat(3,1fr)}}
+.sobre{display:grid;gap:1rem 4rem}
+.sobre>div{display:grid;gap:1rem;align-content:start}
+.sobre p{font-size:1.12rem}
+.prueba{background:var(--cielo);padding:1.4rem;margin-bottom:2.4rem;display:grid;gap:.9rem}
+.prueba h4{font:650 1.2rem/1.2 Familjen,system-ui,sans-serif;margin:0}
+.sinlinea{border-bottom:0}
+@media(min-width:60rem){.presenta{grid-template-columns:6fr 5fr}.sobre{grid-template-columns:18rem 1fr}}
+</style>
+</head>
+<body>
+<header class="portada"><div class="ancho">
+<nav aria-label="Secciones"><a href="#sobre-mi">Sobre mí</a><a href="#que-puedo-hacer">Qué puedo hacer</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+<div class="presenta">
+<div class="quien">
+<h1>Lucas Millan</h1>
+<p class="rol">Técnico en Inteligencia Artificial y estudiante de Ingeniería Electrónica</p>
+<p>Desarrollo soluciones de inteligencia artificial de punta a punta. Trabajo con texto, imágenes, video, datos y sensores: armo el modelo, lo pruebo y lo convierto en una página o un programa que se pueda usar.</p>
+<div class="acciones"><a href="#proyectos">Ver proyectos</a><a href="mailto:lucas_martin1999@hotmail.com">Escribirme</a><a href="https://github.com/Lucas-Millan">GitHub</a></div>
+</div>
+<figure class="muestra"><video src="img/seguimiento.mp4" poster="img/seguimiento.jpg" width="720" height="560" muted loop playsinline controls preload="metadata" aria-label="Contorno rojo que sigue a una planta en movimiento"></video>
+<figcaption>Uno de mis programas siguiendo un objeto en video, cuadro por cuadro.</figcaption></figure>
+</div>
+</div></header>
+
+<main>
+<section class="bloque ancho" id="sobre-mi"><div class="sobre">
+<h2>Sobre mí</h2>
+<div>
+<p>Vengo de la electricidad y la electrónica. Soy técnico electromecánico, hice una pasantía de mantenimiento de motores en Pirelli y estudio Ingeniería Electrónica en la UTN Haedo.</p>
+<p>En diciembre de 2026 terminé la Tecnicatura Universitaria en Inteligencia Artificial de la UNAHUR. Ahí pasé de programar un perceptrón a mano a entrenar un traductor y publicar un mapa de centros de salud.</p>
+<p>Me interesan los proyectos donde la inteligencia artificial se junta con el mundo físico, como sensores y cámaras. Busco mi próximo trabajo en inteligencia artificial, datos o desarrollo de software.</p>
+</div></div></section>
+
+<section class="bloque ancho" id="que-puedo-hacer">
+<h2>Qué puedo hacer</h2>
+<dl class="capaz">
+<div><dt>Modelos de lenguaje</dt><dd>Entreno modelos propios, como un GPT chico en español o un traductor, e integro modelos existentes en aplicaciones a través de su API.</dd></div>
+<div><dt>Visión por computadora</dt><dd>Segmento y sigo objetos en video, reconozco caras, clasifico imágenes y encuentro el mismo objeto en fotos distintas.</dd></div>
+<div><dt>Datos y predicción</dt><dd>Limpio datos desordenados, los analizo y comparo modelos hasta saber cuál conviene y por qué.</dd></div>
+<div><dt>Sensores y dispositivos</dt><dd>Interpreto señales y busco modelos livianos, pensados para entrar en un equipo chico y con batería.</dd></div>
+<div><dt>Automatización</dt><dd>Conecto sistemas, planillas y bases de datos para que una tarea repetida se haga con un clic.</dd></div>
+<div><dt>Aplicaciones web</dt><dd>Armo mapas, paneles y catálogos, y los dejo publicados y funcionando.</dd></div>
+</dl>
+<p class="cierre">¿Tu idea no está en la lista? <a href="mailto:lucas_martin1999@hotmail.com">Escribime</a> y vemos cómo resolverla.</p>
+</section>
+
+<section class="bloque ancho" id="proyectos">
+<h2>Proyectos</h2>
+
+<article class="proyecto"><div class="texto">
+<h3>Panel de Salud Comunitaria</h3>
+<p>Mapa público para encontrar centros de salud y hospitales en los 10 municipios de la Región Sanitaria VII. Se busca por servicio o municipio, ordena por cercanía e indica cómo llegar.</p>
+<p>Estuve a cargo de todo el desarrollo junto con un compañero: los datos, el mapa y el diseño. El próximo paso es sumarle un chatbot.</p>
+<p class="meta">Programa de Inteligencia Artificial (PIA), UNAHUR. Python, JavaScript, Leaflet.</p>
+<p class="enlaces"><a href="https://piaunahuradmin.github.io/mapa-salud-comunitaria/">Abrir el mapa</a><a href="https://github.com/PIAUNAHURadmin/mapa-salud-comunitaria">Ver el código</a></p>
+</div><figure><img src="img/mapa.jpg" width="760" height="572" alt="Mapa con centros de salud y hospitales de Morón"><figcaption>Centros de salud y hospitales de Morón. Mapa: Esri y OpenStreetMap.</figcaption></figure></article>
+
+<article class="proyecto"><div class="texto">
+<h3>Comportamiento bovino con un collar</h3>
+<p>Comparamos una SVM con una red convolucional para distinguir caminata, pastoreo, vaca parada y vaca echada. Siempre se evalúa con vacas que el modelo no vio.</p>
+<p>La mejora más grande no vino de cambiar el modelo, sino de corregir cómo quedó puesto el collar en cada animal: la confusión de echada con parada bajó del 34 % al 15 %.</p>
+<p class="meta">Con Brian Molina. Tutora: Dra. Andrea Alejandra Rey. scikit-learn, PyTorch.</p>
+<p class="enlaces"><a href="https://github.com/Lucas-Millan/clasificacion-comportamiento-bovino">Ver el código</a></p>
+</div><figure>
+<table><thead><tr><th>Modelo</th><th>Exactitud balanceada</th><th>Memoria</th></tr></thead><tbody>
+<tr><td>SVM</td><td>0,851 ± 0,046</td><td>579 KB</td></tr><tr><td>CNN-1D</td><td>0,818 ± 0,056</td><td>60,5 KB</td></tr><tr><td>Al azar</td><td>0,25</td><td></td></tr></tbody></table>
+<figcaption>La SVM acierta un poco más. La red ocupa diez veces menos memoria, y eso importa si tiene que correr dentro del collar.</figcaption>
+</figure></article>
+
+<div class="prueba" id="prueba">
+<h4>Probá vos: ¿qué está haciendo la vaca?</h4>
+<p>Son 12 segundos reales del acelerómetro de un collar.</p>
+<svg class="traza" id="traza" viewBox="0 0 1000 260" role="img" aria-label="Señal del acelerómetro durante 12 segundos"></svg>
+<p class="eje">Intensidad de la aceleración, de 4 a 21 m/s². La línea punteada es la gravedad: 9,8 m/s².</p>
+<div class="opciones" id="opciones"></div>
+<p id="respuesta" aria-live="polite"></p>
+<div><button id="otra" hidden>Ver otra señal</button></div>
+</div>
+
+<article class="proyecto"><div class="texto">
+<h3>Modelos de lenguaje desde cero</h3>
+<p>Cuatro trabajos encadenados: embeddings de palabras, un perceptrón que predice la próxima palabra, un GPT chico y un traductor del inglés al español.</p>
+<p>El GPT es una adaptación al español de microGPT, de Andrej Karpathy, en Python puro. El traductor es un Transformer en PyTorch y llegó a un BLEU de 39 sobre 17.844 frases de validación.</p>
+<p class="meta">Con Brian Molina y Mateo Carrasco. NumPy, CuPy, PyTorch.</p>
+<p class="enlaces"><a href="https://github.com/Lucas-Millan/modelos-de-lenguaje-desde-cero">Ver el código</a></p>
+</div><figure>
+<table><thead><tr><th>Inglés</th><th>Lo que tradujo el modelo</th></tr></thead><tbody>
+<tr><td>he has a house of his own</td><td>él tiene una casa propia</td></tr>
+<tr><td>tom likes to watch sports on television</td><td>a tom le gusta ver deportes en la televisión</td></tr>
+<tr><td>he visited china in 1998</td><td>fue haciendo china en ellos</td></tr></tbody></table>
+<figcaption>Dos aciertos y un error real, de frases que no usó para entrenar.</figcaption>
+</figure></article>
+
+<article class="proyecto"><div class="texto">
+<h3>Visión por computadora</h3>
+<p>Una aplicación de escritorio que segmenta objetos y los sigue en video con contornos activos: la curva se ajusta al objeto y se mueve con él, cuadro por cuadro.</p>
+<p>También une los puntos que coinciden entre dos fotos aunque una esté girada o a otra escala, y suma detección de rectas, esquinas y bordes, filtros y umbrales automáticos.</p>
+<p class="meta">Contornos activos, Hough, SUSAN y Canny programados sobre NumPy. SIFT con OpenCV.</p>
+<p class="enlaces"><a href="https://github.com/Lucas-Millan/procesamiento-de-imagenes">Ver el código</a></p>
+</div><figure><img src="img/sift.jpg" width="884" height="403" alt="Líneas de colores que unen los mismos puntos de una taza en dos fotos, una de ellas girada"><figcaption>La misma taza, girada y más chica. Cada línea une un punto que el programa reconoció en las dos fotos. El video de la portada también es de este proyecto.</figcaption></figure></article>
+
+<article class="proyecto"><div class="texto">
+<h3>Sudoku con búsqueda</h3>
+<p>El mismo tablero resuelto con DFS, BFS y A*, con una visualización en PyGame que muestra cada paso. A* explora la mitad de los tableros que DFS.</p>
+<p class="meta">Python, PyGame.</p>
+<p class="enlaces"><a href="https://github.com/Lucas-Millan/sudoku-busqueda">Ver el código</a></p>
+</div><figure>
+<table><thead><tr><th>Algoritmo</th><th style="width:55%">Tableros explorados</th><th></th></tr></thead><tbody>
+<tr><td>A*</td><td><span class="barra" style="width:6.2%"></span></td><td>8.324</td></tr>
+<tr><td>DFS</td><td><span class="barra" style="width:12.9%"></span></td><td>17.312</td></tr>
+<tr><td>BFS</td><td><span class="barra" style="width:100%"></span></td><td>134.463</td></tr></tbody></table>
+</figure></article>
+
+<article class="proyecto"><div class="texto">
+<h3>Impacto de la IA en el empleo</h3>
+<p>Auditoría, limpieza y análisis de un dataset sintético de 15.050 registros con duplicados, nulos y tipos incorrectos. El foco está en la industria manufacturera.</p>
+<p class="meta">pandas, matplotlib, seaborn.</p>
+<p class="enlaces"><a href="https://github.com/Lucas-Millan/tp-ciencia-datos-ia">Ver el código</a></p>
+</div><figure><img src="img/empleo.png" alt="Crecimiento de la demanda de habilidades en manufactura entre 2020 y 2026"><figcaption>Crecimiento de la demanda de habilidades en manufactura, por año.</figcaption></figure></article>
+
+<ul class="otros">
+<li><strong>Clasificador de animales</strong><span>Red convolucional en Keras para 8 clases, con un dataset de 1.567 imágenes armado entre todo el curso. <a href="https://github.com/Lucas-Millan/clasificador-cnn-animales">Ver el código</a></span></li>
+<li><strong>Aprendizaje automático clásico</strong><span>FIND-S, naïve Bayes, ID3 y Random Forest programados desde cero, regresión lineal y logística, y SVM con cuatro kernels. <a href="https://github.com/Lucas-Millan/aprendizaje-automatico-clasico">Ver el código</a></span></li>
+<li><strong>Redes neuronales básicas</strong><span>Perceptrón en NumPy y autocodificador en Keras. <a href="https://github.com/Lucas-Millan/redes-neuronales-basicas">Ver el código</a></span></li>
+<li><strong>Fichero por reconocimiento facial</strong><span>Prototipo que registra entradas y salidas y las compara con una segunda cámara. Está en desarrollo: falta probarlo con cámara real.</span></li>
+</ul>
+</section>
+
+<section class="bloque ancho" id="experiencia">
+<h2>Experiencia</h2>
+<ul class="otros">
+<li><strong>Programa de Inteligencia Artificial, UNAHUR</strong><span>Desarrollo del Panel de Salud Comunitaria, de los datos a la interfaz, junto con un compañero. Desde 2026.</span></li>
+<li><strong>Ventas de Mercado Libre a Excel</strong><span>Programa que trae las ventas desde la API de Mercado Libre y completa la planilla de un comercio familiar. Antes se cargaba a mano, venta por venta.</span></li>
+<li><strong>Catálogo web editable</strong><span>Catálogo de productos que el comercio actualiza por su cuenta, con Supabase y Netlify. En desarrollo: cambiar productos escribiendo en lenguaje natural, con un modelo de lenguaje.</span></li>
+<li><strong>Pirelli Argentina</strong><span>Pasantía técnica: mantenimiento preventivo y correctivo de motores eléctricos.</span></li>
+</ul>
+</section>
+
+<section class="bloque ancho" id="formacion">
+<h2>Formación</h2>
+<ul class="otros">
+<li><strong>Inteligencia Artificial</strong><span>Tecnicatura Universitaria, UNAHUR. Finalizada en diciembre de 2026.</span></li>
+<li><strong>Ingeniería Electrónica</strong><span>Estudiante de la UTN Haedo, nivel intermedio.</span></li>
+<li><strong>Escuela de Verano en IA</strong><span>EIVIA, UNAHUR y UNSAM, 2026. Procesamiento de lenguaje natural, reconocimiento visual y equidad en modelos predictivos: 50 horas.</span></li>
+<li><strong>Técnico Electromecánico</strong><span>EESTN N.º 2, Merlo.</span></li>
+</ul>
+</section>
+</main>
+
+<footer id="contacto"><div class="ancho">
+<h2>Contacto</h2>
+<a class="mail" href="mailto:lucas_martin1999@hotmail.com">lucas_martin1999@hotmail.com</a>
+<p>Merlo, Buenos Aires. <a href="https://github.com/Lucas-Millan">github.com/Lucas-Millan</a></p>
+<p>Señales del collar: <a href="https://github.com/WASP-lab/db-cow-walking">db-cow-walking</a>, WASP-lab. Foto de la taza: scikit-image. Video de la planta: material de la materia.</p>
+</div></footer>
+
+<script>
+const S={"Caminata": [8.79, 8.67, 10.66, 10.32, 9.81, 9.5, 9.45, 9.72, 10.12, 9.56, 8.89, 8.16, 10.14, 10.03, 9.98, 10.07, 9.65, 10.52, 9.97, 9.49, 9.28, 9.78, 9.81, 9.6, 8.52, 10.11, 10.66, 9.48, 9.09, 8.68, 8.76, 8.78, 10.5, 9.64, 8.7, 9.36, 10.56, 9.68, 9.69, 9.41, 9.36, 9.93, 8.55, 12.39, 10.22, 9.67, 8.74, 8.27, 9.0, 10.39, 9.32, 12.06, 10.14, 9.6, 8.69, 8.38, 9.18, 10.08, 9.09, 11.28, 10.39, 9.6, 8.68, 8.58, 9.01, 10.6, 8.54, 11.2, 10.97, 10.06, 9.84, 8.22, 8.42, 9.91, 9.82, 9.56, 13.34, 10.89, 9.33, 8.51, 8.36, 9.99, 9.9, 9.88, 11.41, 10.69, 9.48, 8.65, 9.27, 8.9, 9.31, 8.06, 10.97, 10.73, 10.46, 9.82, 8.9, 8.61, 9.76, 8.78, 8.82, 13.25, 10.35, 10.32, 9.26, 7.94, 11.38, 9.11, 9.2, 10.81, 10.93, 9.32, 8.72, 8.59, 10.08, 8.68, 12.66, 7.9, 10.74, 8.98], "Pastoreo": [8.94, 8.74, 9.71, 10.19, 9.51, 9.57, 9.78, 8.09, 9.84, 11.02, 8.48, 9.19, 10.94, 10.04, 6.81, 20.37, 6.67, 4.07, 14.03, 12.41, 7.84, 19.1, 5.25, 6.67, 12.83, 7.87, 8.11, 12.25, 6.83, 6.43, 11.08, 9.95, 11.2, 9.29, 7.06, 10.38, 9.43, 10.52, 8.64, 13.1, 8.16, 6.12, 12.45, 9.6, 7.17, 10.55, 7.55, 8.31, 9.69, 7.47, 12.65, 7.06, 9.73, 10.23, 10.13, 8.76, 8.36, 11.11, 7.06, 9.3, 11.06, 8.7, 7.16, 8.87, 10.49, 10.98, 9.97, 4.15, 9.33, 13.14, 9.84, 13.33, 7.61, 7.36, 11.34, 12.33, 7.57, 12.83, 8.87, 7.84, 10.09, 14.15, 9.8, 5.83, 6.69, 11.63, 11.22, 8.87, 10.37, 7.83, 9.4, 11.23, 11.36, 8.82, 8.44, 7.71, 12.26, 10.52, 10.08, 10.68, 8.41, 6.4, 13.54, 11.01, 9.61, 7.33, 7.18, 11.51, 9.29, 10.21, 11.15, 7.95, 8.51, 10.11, 8.38, 12.07, 10.11, 8.14, 8.98, 10.47], "Echada": [9.36, 9.33, 9.34, 9.37, 9.33, 9.35, 9.34, 9.36, 9.31, 9.38, 9.39, 9.35, 9.35, 9.34, 9.35, 9.36, 9.37, 9.39, 9.35, 9.3, 9.34, 9.33, 9.41, 9.35, 9.33, 9.35, 9.4, 9.34, 9.38, 9.37, 9.38, 9.33, 9.34, 9.38, 9.33, 9.35, 9.37, 9.33, 9.35, 9.4, 9.37, 9.32, 9.34, 9.34, 9.34, 9.41, 9.38, 9.31, 9.4, 9.37, 9.35, 9.38, 9.33, 9.32, 9.34, 9.39, 9.38, 9.31, 9.36, 9.38, 9.37, 9.3, 9.38, 9.41, 9.35, 9.3, 9.34, 9.38, 9.37, 9.32, 9.35, 9.37, 9.33, 9.31, 9.42, 9.36, 9.36, 9.36, 9.4, 9.39, 9.28, 9.34, 9.35, 9.43, 9.33, 9.35, 9.39, 9.38, 9.38, 9.37, 9.35, 9.36, 9.35, 9.35, 9.37, 9.37, 9.31, 9.37, 9.37, 9.3, 9.29, 9.41, 9.44, 9.35, 9.33, 9.34, 9.41, 9.32, 9.29, 9.4, 9.35, 9.42, 9.31, 9.34, 9.38, 9.36, 9.36, 9.39, 9.37, 9.35], "Parada": [9.5, 9.44, 8.43, 9.65, 9.64, 10.04, 8.85, 8.71, 9.19, 9.57, 9.08, 8.87, 9.03, 9.45, 9.62, 9.58, 8.79, 9.53, 9.4, 9.12, 8.94, 8.98, 10.3, 9.09, 9.37, 9.58, 9.38, 10.03, 9.14, 8.72, 9.13, 9.43, 9.84, 9.1, 9.3, 9.38, 9.24, 8.97, 9.11, 9.88, 9.13, 8.8, 9.52, 9.33, 8.93, 9.74, 9.07, 9.44, 9.63, 9.33, 9.07, 9.58, 9.5, 9.32, 8.88, 9.37, 9.16, 9.22, 9.16, 8.86, 9.41, 9.26, 9.04, 9.5, 9.3, 8.73, 9.35, 9.37, 9.5, 9.47, 8.86, 9.01, 9.12, 9.72, 10.0, 9.64, 9.48, 9.58, 9.7, 9.61, 9.24, 9.13, 8.87, 9.31, 9.22, 8.96, 8.74, 9.34, 9.67, 9.82, 9.67, 9.16, 9.34, 9.15, 9.12, 9.52, 10.25, 9.44, 8.56, 8.72, 8.84, 9.1, 9.57, 9.74, 9.44, 9.14, 9.18, 9.19, 9.21, 9.04, 8.98, 9.41, 9.72, 9.29, 9.16, 9.14, 9.14, 9.16, 9.14, 9.22]};
+const dicho={
+Caminata:"Cada paso mueve el cuello y deja un pico parejo.",
+Pastoreo:"Al arrancar el pasto sacude la cabeza: es la señal más fuerte.",
+Parada:"Casi no hay movimiento, apenas algún gesto.",
+Echada:"Está quieta por completo. Se parece mucho a estar parada, y por eso es la confusión más difícil para el modelo."};
+const nombres={Caminata:"caminando",Pastoreo:"pastando",Parada:"parada",Echada:"echada"};
+const orden=["Pastoreo","Echada","Caminata","Parada"];let i=0;
+const $=id=>document.getElementById(id);
+const y=v=>250-(v-4)/17*240;
+function dibujar(color){
+ const s=S[orden[i]];
+ const d=s.map((v,k)=>(k?"L":"M")+(k*1000/(s.length-1)).toFixed(1)+" "+y(v).toFixed(1)).join("");
+ $("traza").innerHTML='<line x1="0" x2="1000" y1="'+y(9.8)+'" y2="'+y(9.8)+'" stroke="#8a99a8" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+}
+function nueva(){
+ dibujar("#17233b");$("respuesta").textContent="";$("otra").hidden=true;$("opciones").innerHTML="";
+ for(const n of ["Caminata","Pastoreo","Parada","Echada"]){
+  const b=document.createElement("button");b.textContent=n;b.onclick=()=>responder(n,b);$("opciones").append(b);
+ }
+}
+function responder(n,b){
+ const ok=orden[i],color=getComputedStyle(document.documentElement).getPropertyValue("--"+ok.toLowerCase());
+ for(const x of $("opciones").children){x.disabled=true;if(x.textContent===ok){x.className="bien";x.style.background=color}}
+ if(n!==ok)b.className="mal";
+ dibujar(color);
+ $("respuesta").textContent=(n===ok?"Sí, está ":"No, está ")+nombres[ok]+". "+dicho[ok];
+ $("otra").hidden=false;$("otra").focus({preventScroll:true});
+}
+$("otra").onclick=()=>{i=(i+1)%4;nueva();$("opciones").firstChild.focus({preventScroll:true})};
+nueva();
+const v=document.querySelector('.muestra video');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});
+</script>
+</body>
+</html>
