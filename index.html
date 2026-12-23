@@ -9,7 +9,7 @@
 @font-face{font-family:Familjen;src:url(fuentes/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--tinta:#17233b;--suave:#4d5a70;--papel:#fff;--cielo:#e6eef3;--linea:#c3d0da;--pasto:#2a6a3c;--caminata:#b8431c;--pastoreo:#2a6a3c;--parada:#1f5fa8;--echada:#7a4596}
+:root{--tinta:#111111;--suave:#4a4a4a;--papel:#fff;--cielo:#f1f1ef;--linea:#cfcfcc;--acento:#0a6b43;--marca:#0c5a3a;--sobre:#fff;--boton:#f0bd4e;--sobreboton:#111111;--pie:#111111;--caminata:#b8431c;--pastoreo:#2a6a3c;--parada:#1f5fa8;--echada:#7a4596}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font:1.0625rem/1.55 Atkinson,system-ui,sans-serif}
@@ -19,9 +19,9 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
 h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700}
 h3{font-size:1.4rem;font-weight:650}
 p{margin:0;max-width:62ch}
-a{color:var(--parada);text-underline-offset:.18em}
+a{color:var(--acento);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--parada);outline-offset:3px}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding:1.4rem 0}
 nav a{color:var(--tinta)}
 .intro{padding:2.6rem 0 2.8rem;display:grid;gap:1.1rem}
@@ -38,7 +38,7 @@ button.bien{color:#fff;border-color:transparent}
 button.mal{text-decoration:line-through}
 #respuesta{min-height:3.2em}
 #otra{background:var(--tinta);color:#fff}
-#otra:hover{background:#2c3d60}
+#otra:hover{background:var(--acento)}
 [hidden]{display:none!important}
 section.bloque{padding-top:4rem}
 .proyecto{display:grid;gap:1.4rem 3rem;padding:2.4rem 0;border-top:1px solid var(--linea)}
@@ -54,11 +54,11 @@ img{max-width:100%;height:auto;display:block}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--linea);vertical-align:top}
 th{font-weight:700}
-.barra{display:block;height:.7rem;background:var(--parada);min-width:3px}
+.barra{display:block;height:.7rem;background:var(--acento);min-width:3px}
 .otros{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--linea)}
 .otros li{padding:1.1rem 0;border-bottom:1px solid var(--linea);display:grid;gap:.25rem 3rem}
 .otros strong{font-family:Familjen,system-ui,sans-serif;font-size:1.2rem}
-footer{margin-top:4.5rem;background:var(--tinta);color:#fff;padding:3rem 0}
+footer{margin-top:4.5rem;background:var(--pie);color:#fff;padding:3rem 0}
 footer a{color:#fff}
 footer .ancho{display:grid;gap:1rem}
 footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-serif;overflow-wrap:anywhere}
@@ -67,8 +67,9 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
  .otros li{grid-template-columns:18rem 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.portada{background:#123c4a;color:#fff}
-.portada a{color:#fff}
+.portada{background:var(--marca);color:var(--sobre)}
+.portada a{color:var(--sobre)}
+.portada :focus-visible,footer :focus-visible{outline-color:currentColor}
 .portada .ancho{padding-bottom:3.8rem}
 .presenta{display:grid;gap:2.6rem 4rem;padding-top:2.4rem}
 .quien{display:grid;gap:1.1rem;align-content:start}
@@ -77,9 +78,9 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 .intro{padding:0}
 .intro p{font-size:1.2rem;max-width:44ch}
 .acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
-.acciones a{font-weight:700;padding:.75rem 1.15rem;border:2px solid #fff;border-radius:3px;text-decoration:none}
-.acciones a:first-child{background:#fff;color:#123c4a}
-.acciones a:hover{background:#d5e6eb;color:#123c4a}
+.acciones a{font-weight:700;padding:.75rem 1.15rem;border:2px solid var(--sobre);border-radius:3px;text-decoration:none}
+.acciones a:first-child{background:var(--boton);border-color:var(--boton);color:var(--sobreboton)}
+.acciones a:hover{background:var(--papel);border-color:var(--papel);color:var(--tinta)}
 .muestra video{width:100%;height:auto;display:block;border-radius:3px;background:#0b262f}
 .medios{display:grid;gap:1.6rem;min-width:0}
 .capaz{display:grid;gap:0 3rem;margin:1.6rem 0 0}
@@ -96,6 +97,18 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 .prueba h4{font:650 1.2rem/1.2 Familjen,system-ui,sans-serif;margin:0}
 .sinlinea{border-bottom:0}
 @media(min-width:60rem){.presenta{grid-template-columns:1fr 1fr;align-items:end}.sobre{grid-template-columns:18rem 1fr}}
+
+.portada{position:relative}
+.portada .ancho{position:relative;z-index:1;padding-bottom:1.5rem}
+.placa{display:block;width:100%;height:170px;fill:none;stroke:#2b8059;stroke-width:3;stroke-linejoin:round}
+.placa circle{fill:var(--marca);stroke:var(--boton);stroke-width:5}
+h1{font-size:clamp(3rem,8.5vw,6.2rem);letter-spacing:-.03em}
+.banda{background:var(--cielo);margin-top:4rem;padding:3.5rem 0}
+.banda .capaz>div{border-top:3px solid var(--marca)}
+.yo{display:grid;gap:1rem 3rem;margin-top:1.4rem}
+.barra{height:1rem;margin-top:.25rem}
+.yo p{font-size:1.18rem;max-width:none}
+.yo{max-width:54rem}
 </style>
 </head>
 <body>
@@ -111,29 +124,31 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 <div class="acciones"><a href="#proyectos">Ver proyectos</a><a href="mailto:lucas_martin1999@hotmail.com">Escribirme</a><a href="https://github.com/Lucas-Millan">GitHub</a></div>
 </div>
 </div>
-</div></header>
+</div><svg class="placa" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M1600 96H1366L1330 132V150M1600 85H1249L1202 132V150M1600 74H1132L1074 132V150M1600 63H1015L946 132V150M1600 52H898L818 132V150M1600 41H781L690 132V150M1600 30H664L562 132V150M1600 19H547L434 132V150M1600 8H430L306 132V150M-160 74H120L178 132V150M-160 85H3L50 132V150"/><circle cx="1330" cy="150" r="7"/><circle cx="1202" cy="150" r="7"/><circle cx="1074" cy="150" r="7"/><circle cx="946" cy="150" r="7"/><circle cx="818" cy="150" r="7"/><circle cx="690" cy="150" r="7"/><circle cx="562" cy="150" r="7"/><circle cx="434" cy="150" r="7"/><circle cx="306" cy="150" r="7"/><circle cx="178" cy="150" r="7"/><circle cx="50" cy="150" r="7"/></svg>
+</header>
 
 <main>
-<section class="bloque ancho" id="sobre-mi"><div class="sobre">
+<section class="bloque ancho" id="sobre-mi">
 <h2>Sobre mí</h2>
-<div>
+<div class="yo">
 <p>Soy Técnico Universitario en Inteligencia Artificial, egresado de la UNAHUR. Durante la carrera entrené modelos de lenguaje, de visión por computadora y de señales de sensores.</p>
 <p>Formo parte del Programa de Inteligencia Artificial de la universidad, donde desarrollo junto con un compañero un mapa público de centros de salud que ya está en línea.</p>
 <p>También soy Técnico Electromecánico y estudiante de Ingeniería Electrónica en la UTN Haedo. Por eso me interesan los proyectos que llevan la inteligencia artificial al mundo físico, con sensores, cámaras y dispositivos. Busco mi próximo trabajo en inteligencia artificial, datos o desarrollo de software.</p>
-</div></div></section>
+</div>
+</section>
 
-<section class="bloque ancho" id="que-puedo-hacer">
+<section class="banda" id="que-puedo-hacer"><div class="ancho">
 <h2>Qué puedo hacer</h2>
 <dl class="capaz">
-<div><dt>Modelos de lenguaje</dt><dd>Entreno modelos propios, como un GPT chico en español o un traductor, e integro modelos existentes en aplicaciones a través de su API.</dd></div>
-<div><dt>Visión por computadora</dt><dd>Segmento y sigo objetos en video, reconozco caras, clasifico imágenes y encuentro el mismo objeto en fotos distintas.</dd></div>
-<div><dt>Datos y predicción</dt><dd>Limpio y analizo datos con SQL y Python, armo tableros y comparo modelos hasta saber cuál conviene y por qué.</dd></div>
+<div><dt>Redes neuronales</dt><dd>Programé perceptrones simples y multicapa en NumPy, y entrené redes convolucionales para reconocer animales en fotos y un autocodificador.</dd></div>
+<div><dt>Modelos de lenguaje</dt><dd>Hice embeddings, adapté un GPT chico al español y entrené un traductor. También integro modelos existentes a través de su API.</dd></div>
+<div><dt>Visión por computadora</dt><dd>Segmento y sigo objetos en video, reconozco caras y encuentro el mismo objeto en fotos distintas.</dd></div>
+<div><dt>Machine learning y datos</dt><dd>Uso naïve Bayes, árboles de decisión, Random Forest, regresión y SVM. Limpio y analizo los datos con SQL y Python.</dd></div>
 <div><dt>Sensores y dispositivos</dt><dd>Interpreto señales y busco modelos livianos, pensados para entrar en un equipo chico y con batería.</dd></div>
-<div><dt>Automatización</dt><dd>Conecto sistemas, planillas y bases de datos para que una tarea repetida se haga con un clic.</dd></div>
-<div><dt>Aplicaciones web</dt><dd>Armo mapas, paneles y catálogos, y los dejo publicados y funcionando.</dd></div>
+<div><dt>Automatización y web</dt><dd>Conecto sistemas y planillas para ahorrar tareas repetidas, y publico mapas, tableros y catálogos.</dd></div>
 </dl>
 <p class="cierre">¿Tu idea no está en la lista? <a href="mailto:lucas_martin1999@hotmail.com">Escribime</a> y vemos cómo resolverla.</p>
-</section>
+</div></section>
 
 <section class="bloque ancho" id="proyectos">
 <h2>Proyectos</h2>
@@ -160,7 +175,15 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 <p>Muestra que las ventas que apenas superan el monto del envío gratis dejan un margen del 2,3 %, contra el 22 % de las que quedan justo debajo.</p>
 <p class="meta">SQL (SQLite), Python, JavaScript.</p>
 <p class="enlaces"><a href="https://lucas-millan.github.io/rentabilidad-por-orden-sql/">Abrir el tablero</a><a href="https://github.com/Lucas-Millan/rentabilidad-por-orden-sql">Ver las consultas</a></p>
-</div><figure><img src="img/rentabilidad.png" width="1069" height="579" alt="Margen según el tamaño de la orden: cae a 2,3 % entre 33.000 y 45.000 pesos"><figcaption>Uno de los gráficos del tablero.</figcaption></figure></article>
+</div><figure>
+<table><thead><tr><th>Monto de la orden</th><th style="width:45%">Margen</th><th></th></tr></thead><tbody>
+<tr><td>Menos de $15.000</td><td><span class="barra" style="width:100.0%"></span></td><td>23,9 %</td></tr>
+<tr><td>$15.000 a $33.000</td><td><span class="barra" style="width:92.1%"></span></td><td>22,0 %</td></tr>
+<tr><td>$33.000 a $45.000</td><td><span class="barra" style="width:9.6%"></span></td><td>2,3 %</td></tr>
+<tr><td>$45.000 a $70.000</td><td><span class="barra" style="width:27.6%"></span></td><td>6,6 %</td></tr>
+<tr><td>$70.000 o más</td><td><span class="barra" style="width:56.9%"></span></td><td>13,6 %</td></tr>
+</tbody></table>
+<figcaption>El envío gratis empieza en $33.000 y lo paga el comercio.</figcaption></figure></article>
 
 <article class="proyecto"><div class="texto">
 <h3>Comportamiento bovino con un collar</h3>
@@ -205,8 +228,7 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 <p class="meta">Contornos activos, Hough, SUSAN y Canny programados sobre NumPy. SIFT con OpenCV.</p>
 <p class="enlaces"><a href="https://github.com/Lucas-Millan/procesamiento-de-imagenes">Ver el código</a></p>
 </div><div class="medios"><figure class="muestra"><video src="img/seguimiento.mp4" poster="img/seguimiento.jpg" width="720" height="560" muted loop playsinline controls preload="metadata" aria-label="Contorno rojo que sigue a una planta en movimiento"></video>
-<figcaption>El contorno rojo sigue a la planta en cada cuadro del video.</figcaption></figure>
-<figure><img src="img/sift.jpg" width="884" height="403" alt="Líneas de colores que unen los mismos puntos de una taza en dos fotos, una de ellas girada"><figcaption>La misma taza, girada y más chica. Cada línea une un punto que el programa reconoció en las dos fotos.</figcaption></figure></div></article>
+<figcaption>El contorno rojo sigue a la planta en cada cuadro del video.</figcaption></figure></div></article>
 
 <article class="proyecto"><div class="texto">
 <h3>Sudoku con búsqueda</h3>
@@ -260,7 +282,7 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 <h2>Contacto</h2>
 <a class="mail" href="mailto:lucas_martin1999@hotmail.com">lucas_martin1999@hotmail.com</a>
 <p>Merlo, Buenos Aires. <a href="https://github.com/Lucas-Millan">github.com/Lucas-Millan</a></p>
-<p>Señales del collar: <a href="https://github.com/WASP-lab/db-cow-walking">db-cow-walking</a>, WASP-lab. Foto de la taza: scikit-image. Video de la planta: material de la materia.</p>
+<p>Señales del collar: <a href="https://github.com/WASP-lab/db-cow-walking">db-cow-walking</a>, WASP-lab. Video de la planta: material de la materia.</p>
 </div></footer>
 
 <script>
