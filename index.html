@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucas Millan, inteligencia artificial aplicada</title>
 <meta name="description" content="Portfolio de Lucas Millan: aprendizaje automático, visión por computadora, modelos de lenguaje y automatización con Python.">
+<script>try{if(localStorage.getItem('tema')==='oscuro')document.documentElement.dataset.tema='oscuro'}catch(e){}</script>
 <style>
 @font-face{font-family:Familjen;src:url(fuentes/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--tinta:#111111;--suave:#4a4a4a;--papel:#fff;--cielo:#f1f1ef;--linea:#cfcfcc;--acento:#0a6b43;--marca:#0c5a3a;--sobre:#fff;--boton:#f0bd4e;--sobreboton:#111111;--pie:#111111;--caminata:#b8431c;--pastoreo:#2a6a3c;--parada:#1f5fa8;--echada:#7a4596}
+:root{--tinta:#111111;--suave:#4a4a4a;--papel:#fff;--cielo:#f1f1ef;--linea:#cfcfcc;--acento:#0a6b43;--marca:#0c5a3a;--sobre:#fff;--boton:#f0bd4e;--sobreboton:#111111;--pie:#111111;--caminata:#b8431c;--pastoreo:#2a6a3c;--parada:#1f5fa8;--echada:#7a4596;--pista:#2b8059;--lineacapaz:#0c5a3a;--sobreestado:#fff}
+:root[data-tema=oscuro]{--tinta:#f4f4f1;--suave:#b9b9b4;--papel:#0f0f0f;--cielo:#1b1b1b;--linea:#3b3b39;--acento:#ecb94c;--marca:#083826;--boton:#ecb94c;--pie:#083826;--caminata:#f08a5d;--pastoreo:#6cc48d;--parada:#7fb2ee;--echada:#c79be0;--pista:#a8853a;--lineacapaz:#ecb94c;--sobreestado:#111}
+html{color-scheme:light}
+html[data-tema=oscuro]{color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font:1.0625rem/1.55 Atkinson,system-ui,sans-serif}
@@ -28,17 +32,17 @@ nav a{color:var(--tinta)}
 .intro p{font-size:1.25rem;line-height:1.45;max-width:46ch}
 .collar{background:var(--cielo);padding:2.8rem 0 3rem}
 .collar .ancho{display:grid;gap:1.3rem}
-.traza{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--linea)}
+.traza{width:100%;height:auto;display:block;background:var(--papel);border:1px solid var(--linea)}
 .eje{font-size:.95rem;color:var(--suave)}
 .opciones{display:flex;flex-wrap:wrap;gap:.6rem}
-button{font:700 1.05rem/1 Atkinson,system-ui,sans-serif;padding:.85rem 1.2rem;min-height:2.9rem;border:2px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer;border-radius:3px}
-button:hover:not(:disabled){background:var(--tinta);color:#fff}
+button{font:700 1.05rem/1 Atkinson,system-ui,sans-serif;padding:.85rem 1.2rem;min-height:2.9rem;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer;border-radius:3px}
+button:hover:not(:disabled){background:var(--tinta);color:var(--papel)}
 button:disabled{cursor:default;border-color:var(--linea);color:var(--suave)}
-button.bien{color:#fff;border-color:transparent}
+button.bien{color:var(--sobreestado);border-color:transparent}
 button.mal{text-decoration:line-through}
 #respuesta{min-height:3.2em}
-#otra{background:var(--tinta);color:#fff}
-#otra:hover{background:var(--acento)}
+#otra{background:var(--tinta);color:var(--papel)}
+#otra:hover:not(:disabled){background:var(--acento)}
 [hidden]{display:none!important}
 section.bloque{padding-top:4rem}
 .proyecto{display:grid;gap:1.4rem 3rem;padding:2.4rem 0;border-top:1px solid var(--linea)}
@@ -100,20 +104,26 @@ footer .mail{font:650 clamp(1.25rem,3.6vw,2rem)/1.2 Familjen,system-ui,sans-seri
 
 .portada{position:relative}
 .portada .ancho{position:relative;z-index:1;padding-bottom:1.5rem}
-.placa{display:block;width:100%;height:170px;fill:none;stroke:#2b8059;stroke-width:3;stroke-linejoin:round}
+.placa{display:block;width:100%;height:170px;fill:none;stroke:var(--pista);stroke-width:3;stroke-linejoin:round}
 .placa circle{fill:var(--marca);stroke:var(--boton);stroke-width:5}
 h1{font-size:clamp(3rem,8.5vw,6.2rem);letter-spacing:-.03em}
 .banda{background:var(--cielo);margin-top:4rem;padding:3.5rem 0}
-.banda .capaz>div{border-top:3px solid var(--marca)}
+.banda .capaz>div{border-top:3px solid var(--lineacapaz)}
 .yo{display:grid;gap:1rem 3rem;margin-top:1.4rem}
 .barra{height:1rem;margin-top:.25rem}
 .yo p{font-size:1.18rem;max-width:none}
 .yo{max-width:54rem}
+[data-tema=oscuro] img[src*="mapa"],[data-tema=oscuro] img[src*="gestor"]{filter:brightness(.86)}
+[data-tema=oscuro] img[src*="empleo"]{filter:invert(.94) hue-rotate(180deg)}
+#tema{margin-left:auto;font-size:1rem;padding:.45rem .8rem;min-height:2.4rem;background:transparent;color:var(--sobre);border-color:var(--sobre)}
+#tema:hover{background:var(--sobre);color:var(--marca)}
+nav{align-items:center}
+@media(max-width:40rem){#tema{margin-left:0}}
 </style>
 </head>
 <body>
 <header class="portada"><div class="ancho">
-<nav aria-label="Secciones"><a href="#sobre-mi">Sobre mí</a><a href="#que-puedo-hacer">Qué puedo hacer</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"><a href="#sobre-mi">Sobre mí</a><a href="#que-puedo-hacer">Qué puedo hacer</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a><button type="button" id="tema">Modo oscuro</button></nav>
 <div class="presenta">
 <div class="quien">
 <h1>Lucas Millan</h1>
@@ -299,16 +309,16 @@ const y=v=>250-(v-4)/17*240;
 function dibujar(color){
  const s=S[orden[i]];
  const d=s.map((v,k)=>(k?"L":"M")+(k*1000/(s.length-1)).toFixed(1)+" "+y(v).toFixed(1)).join("");
- $("traza").innerHTML='<line x1="0" x2="1000" y1="'+y(9.8)+'" y2="'+y(9.8)+'" stroke="#8a99a8" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+ $("traza").innerHTML='<line x1="0" x2="1000" y1="'+y(9.8)+'" y2="'+y(9.8)+'" stroke="#8a99a8" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" style="stroke:'+color+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
 }
 function nueva(){
- dibujar("#17233b");$("respuesta").textContent="";$("otra").hidden=true;$("opciones").innerHTML="";
+ dibujar("var(--tinta)");$("respuesta").textContent="";$("otra").hidden=true;$("opciones").innerHTML="";
  for(const n of ["Caminata","Pastoreo","Parada","Echada"]){
   const b=document.createElement("button");b.textContent=n;b.onclick=()=>responder(n,b);$("opciones").append(b);
  }
 }
 function responder(n,b){
- const ok=orden[i],color=getComputedStyle(document.documentElement).getPropertyValue("--"+ok.toLowerCase());
+ const ok=orden[i],color="var(--"+ok.toLowerCase()+")";
  for(const x of $("opciones").children){x.disabled=true;if(x.textContent===ok){x.className="bien";x.style.background=color}}
  if(n!==ok)b.className="mal";
  dibujar(color);
@@ -319,6 +329,11 @@ $("otra").onclick=()=>{i=(i+1)%4;nueva();$("opciones").firstChild.focus({prevent
 nueva();
 const v=document.querySelector('.muestra video');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.4}).observe(v);
+{const raiz=document.documentElement,b=document.getElementById('tema');
+ const rotulo=()=>b.textContent=raiz.dataset.tema==='oscuro'?'Modo claro':'Modo oscuro';
+ b.onclick=()=>{const t=raiz.dataset.tema==='oscuro'?'claro':'oscuro';raiz.dataset.tema=t;try{localStorage.setItem('tema',t)}catch(e){}rotulo()};
+ addEventListener('storage',e=>{if(e.key==='tema'){raiz.dataset.tema=e.newValue||'claro';rotulo()}});
+ rotulo();}
 </script>
 </body>
 </html>
